@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import io.github.saeeddev94.pixelnr.ImsOption
 import io.github.saeeddev94.pixelnr.NrMode
 import io.github.saeeddev94.pixelnr.R
+import io.github.saeeddev94.pixelnr.UssdMethod
 import io.github.saeeddev94.pixelnr.ui.theme.Pixel5GTheme
 
 @Composable
@@ -42,14 +43,28 @@ fun SimPage(
     registrationRefreshing: Boolean,
     onChangeMode: (value: NrMode) -> Unit,
     onImsChange: (option: ImsOption, value: Boolean) -> Unit,
+    onUssdChange: (value: UssdMethod) -> Unit,
     onRestartPhoneService: () -> Unit,
     onReboot: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // keyed by SIM, so switching tabs doesn't carry an open dialog over
     var showNrModeDialog by rememberSaveable(sim.subscriptionId) { mutableStateOf(false) }
+    var showUssdDialog by rememberSaveable(sim.subscriptionId) { mutableStateOf(false) }
     var showRebootDialog by rememberSaveable { mutableStateOf(false) }
     val state = sim.state
+    val ims = sim.ims
+
+    if (showUssdDialog && ims is ImsState.Loaded) {
+        UssdMethodDialog(
+            current = ims.ussdMethod,
+            onConfirm = {
+                showUssdDialog = false
+                onUssdChange(it)
+            },
+            onDismiss = { showUssdDialog = false },
+        )
+    }
 
     if (showNrModeDialog) {
         NrModeDialog(
@@ -152,9 +167,10 @@ fun SimPage(
             onRefresh = onRestartPhoneService,
         )
         ImsSection(
-            state = sim.ims,
+            state = ims,
             moduleActive = imsModuleActive,
             onChange = onImsChange,
+            onUssdClick = { showUssdDialog = true },
         )
     }
 }
@@ -205,6 +221,7 @@ private fun SimPagePreview() {
             registrationRefreshing = false,
             onChangeMode = {},
             onImsChange = { _, _ -> },
+            onUssdChange = {},
             onRestartPhoneService = {},
             onReboot = {},
         )

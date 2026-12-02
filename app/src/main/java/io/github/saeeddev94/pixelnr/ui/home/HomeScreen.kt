@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.github.saeeddev94.pixelnr.ImsOption
 import io.github.saeeddev94.pixelnr.NrMode
 import io.github.saeeddev94.pixelnr.R
+import io.github.saeeddev94.pixelnr.UssdMethod
 import io.github.saeeddev94.pixelnr.ui.theme.Pixel5GTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,6 +40,7 @@ fun HomeScreen(
     registrationRefreshing: Boolean,
     onChangeMode: (sim: Sim, value: NrMode) -> Unit,
     onImsChange: (sim: Sim, option: ImsOption, value: Boolean) -> Unit,
+    onUssdChange: (sim: Sim, value: UssdMethod) -> Unit,
     onRestartPhoneService: () -> Unit,
     onReboot: () -> Unit,
     onOpenWifiCountry: () -> Unit,
@@ -105,6 +107,7 @@ fun HomeScreen(
                 registrationRefreshing = registrationRefreshing,
                 onChangeMode = { onChangeMode(sim, it) },
                 onImsChange = { option, value -> onImsChange(sim, option, value) },
+                onUssdChange = { onUssdChange(sim, it) },
                 onRestartPhoneService = onRestartPhoneService,
                 onReboot = onReboot,
                 modifier = Modifier.fillMaxSize().padding(innerPadding),
@@ -126,6 +129,7 @@ private fun HomeScreenPreview() {
             registrationRefreshing = false,
             onChangeMode = { _, _ -> },
             onImsChange = { _, _, _ -> },
+            onUssdChange = { _, _ -> },
             onRestartPhoneService = {},
             onReboot = {},
             onOpenWifiCountry = {},
@@ -143,6 +147,7 @@ private fun HomeScreenNoSimPreview() {
             registrationRefreshing = false,
             onChangeMode = { _, _ -> },
             onImsChange = { _, _, _ -> },
+            onUssdChange = { _, _ -> },
             onRestartPhoneService = {},
             onReboot = {},
             onOpenWifiCountry = {},
@@ -160,6 +165,7 @@ private fun HomeScreenLoadingPreview() {
             registrationRefreshing = false,
             onChangeMode = { _, _ -> },
             onImsChange = { _, _, _ -> },
+            onUssdChange = { _, _ -> },
             onRestartPhoneService = {},
             onReboot = {},
             onOpenWifiCountry = {},

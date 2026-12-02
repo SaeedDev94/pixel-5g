@@ -36,6 +36,15 @@
     <string name="imsShow4g">4G megjelenítése LTE helyett</string>
     <string name="imsVonr">VoNR</string>
     <string name="imsVonrVisible">VoNR beállítás megjelenítése</string>
+    <string name="imsUssdMethod">USSD mód</string>
+    <string name="imsUssdCsPreferred">Körkapcsolt (CS) előnyben</string>
+    <string name="imsUssdCsPreferredDesc">2G/3G használata, ha elérhető, IMS-re visszaesve. Android alapértelmezett.</string>
+    <string name="imsUssdImsPreferred">IMS előnyben</string>
+    <string name="imsUssdImsPreferredDesc">IMS használata, ha a VoLTE elérhető, 2G/3G-re visszaesve. VoLTE mellett ajánlott.</string>
+    <string name="imsUssdCsOnly">Csak körkapcsolt (CS)</string>
+    <string name="imsUssdCsOnlyDesc">Mindig 2G/3G. USSD nem működik 2G/3G nélkül.</string>
+    <string name="imsUssdImsOnly">Csak IMS</string>
+    <string name="imsUssdImsOnlyDesc">Mindig IMS. USSD nem működik VoLTE nélkül.</string>
     <string name="imsModuleWarning">A Pixel IMS modul aktív, és minden indításkor a saját értékeit alkalmazza, ami ütközhet ezekkel a beállításokkal. Kapcsolja ki a root kezelőben.</string>
     <string name="imsNoIccId">Nem sikerült beolvasni a SIM ICCID-jét</string>
     <string name="imsConfigNotFound">A szolgáltatói konfigurációs fájl nem található</string>

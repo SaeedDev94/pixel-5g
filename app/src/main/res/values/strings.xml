@@ -36,6 +36,15 @@
     <string name="imsShow4g">Show 4G instead of LTE</string>
     <string name="imsVonr">VoNR</string>
     <string name="imsVonrVisible">Show VoNR setting</string>
+    <string name="imsUssdMethod">USSD method</string>
+    <string name="imsUssdCsPreferred">Circuit-switched preferred</string>
+    <string name="imsUssdCsPreferredDesc">Use 2G/3G when available, fall back to IMS. Android default.</string>
+    <string name="imsUssdImsPreferred">IMS preferred</string>
+    <string name="imsUssdImsPreferredDesc">Use IMS when VoLTE is available, fall back to 2G/3G. Recommended with VoLTE.</string>
+    <string name="imsUssdCsOnly">Circuit-switched only</string>
+    <string name="imsUssdCsOnlyDesc">Always use 2G/3G. USSD fails when 2G/3G is unavailable.</string>
+    <string name="imsUssdImsOnly">IMS only</string>
+    <string name="imsUssdImsOnlyDesc">Always use IMS. USSD fails when VoLTE is not available.</string>
     <string name="imsModuleWarning">Pixel IMS module is active and applies its own values at every boot, which may conflict with these settings. Disable it in your root manager.</string>
     <string name="imsNoIccId">Couldn\'t read the SIM\'s ICCID</string>
     <string name="imsConfigNotFound">Carrier config file not found</string>

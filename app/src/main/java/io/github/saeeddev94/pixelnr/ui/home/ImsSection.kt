@@ -1,9 +1,11 @@
 package io.github.saeeddev94.pixelnr.ui.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -27,6 +29,7 @@ fun ImsSection(
     state: ImsState,
     moduleActive: Boolean,
     onChange: (option: ImsOption, value: Boolean) -> Unit,
+    onUssdClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
@@ -89,6 +92,18 @@ fun ImsSection(
                         },
                     )
                 }
+                ListItem(
+                    modifier = Modifier.clickable(onClick = onUssdClick),
+                    leadingContent = {
+                        Icon(Icons.Default.Dialpad, contentDescription = null)
+                    },
+                    headlineContent = {
+                        Text(stringResource(R.string.imsUssdMethod))
+                    },
+                    supportingContent = {
+                        Text(stringResource(state.ussdMethod.title))
+                    },
+                )
             }
         }
     }
@@ -104,6 +119,7 @@ private fun ImsSectionPreview() {
             ),
             moduleActive = true,
             onChange = { _, _ -> },
+            onUssdClick = {},
         )
     }
 }
