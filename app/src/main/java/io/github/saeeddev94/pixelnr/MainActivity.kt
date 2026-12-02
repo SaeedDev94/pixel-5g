@@ -88,6 +88,9 @@ class MainActivity : ComponentActivity() {
                                 onImsChange = { sim, option, value ->
                                     homeViewModel.setImsOption(sim, option, value)
                                 },
+                                onUssdChange = { sim, value ->
+                                    homeViewModel.setUssdMethod(sim, value)
+                                },
                                 onRestartPhoneService = { homeViewModel.restartPhoneService() },
                                 onReboot = { homeViewModel.reboot() },
                                 onOpenWifiCountry = { showWifiCountry = true },

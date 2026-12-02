@@ -24,6 +24,7 @@ Or download the latest APK from the [Releases Section](https://github.com/SaeedD
 **Calling**
 - VoLTE, VoNR, Wi-Fi calling and video calling
 - Enhanced 4G LTE mode options
+- USSD method: prefer IMS or circuit-switched (2G/3G), per SIM
 - See the IMS registration status of each SIM
 - Apply changes by restarting the phone service, no reboot needed
 

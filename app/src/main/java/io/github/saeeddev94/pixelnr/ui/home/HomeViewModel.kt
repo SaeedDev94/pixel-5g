@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.saeeddev94.pixelnr.CarrierConfig
+import io.github.saeeddev94.pixelnr.CarrierConfigValues
 import io.github.saeeddev94.pixelnr.ImsOption
 import io.github.saeeddev94.pixelnr.ImsRegistration
 import io.github.saeeddev94.pixelnr.ImsStatus
@@ -18,6 +19,7 @@ import io.github.saeeddev94.pixelnr.NrManual
 import io.github.saeeddev94.pixelnr.NrMode
 import io.github.saeeddev94.pixelnr.R
 import io.github.saeeddev94.pixelnr.Root
+import io.github.saeeddev94.pixelnr.UssdMethod
 import io.github.saeeddev94.pixelnr.extensions.hasPermission
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -135,8 +137,13 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setImsOption(sim: Sim, option: ImsOption, value: Boolean) {
-        val current = (findSim(sim)?.ims as? ImsState.Loaded)?.values ?: return
-        writeIms(sim, current + (option to value))
+        val current = (findSim(sim)?.ims as? ImsState.Loaded) ?: return
+        writeIms(sim, current.copy(values = current.values + (option to value)))
+    }
+
+    fun setUssdMethod(sim: Sim, method: UssdMethod) {
+        val current = (findSim(sim)?.ims as? ImsState.Loaded) ?: return
+        writeIms(sim, current.copy(ussdMethod = method))
     }
 
     private fun resolveIms(sim: Sim) {
@@ -146,7 +153,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                     val iccId = sim.iccId ?: throw Exception(context.getString(R.string.imsNoIccId))
                     carrierConfig.read(iccId, sim.carrierId)
                 }.fold(
-                    onSuccess = { ImsState.Loaded(values = it) },
+                    onSuccess = {
+                        ImsState.Loaded(
+                            values = it.options,
+                            ussdMethod = it.ussdMethod,
+                        )
+                    },
                     onFailure = {
                         Log.e(TAG, "resolveIms: ${it.message}")
                         ImsState.Failed(reason = it.message)
@@ -159,13 +171,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun writeIms(sim: Sim, values: Map<ImsOption, Boolean>) {
-        updateIms(sim, ImsState.Loaded(values = values))
+    private fun writeIms(sim: Sim, state: ImsState.Loaded) {
+        updateIms(sim, state)
         viewModelScope.launch(Dispatchers.IO) {
             configMutex.withLock {
                 runCatching {
                     val iccId = sim.iccId ?: throw Exception(context.getString(R.string.imsNoIccId))
-                    carrierConfig.write(iccId, sim.carrierId, values)
+                    carrierConfig.write(
+                        iccId = iccId,
+                        carrierId = sim.carrierId,
+                        values = CarrierConfigValues(
+                            options = state.values,
+                            ussdMethod = state.ussdMethod,
+                        ),
+                    )
                 }.onFailure {
                     Log.e(TAG, "writeIms: ${it.message}")
                     withContext(Dispatchers.Main) {
